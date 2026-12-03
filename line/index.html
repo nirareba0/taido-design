@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE公式アカウントの仕組みづくり｜お店・教室・団体のやりとりを LINE で｜たいど</title>
+<meta name="description" content="お客さんとのやりとりを、いつもの LINE で。会員さんの残り回数、予約の確定、団体のお知らせを、お客さんがアプリなしで LINE から見られるようにします。山梨県韮崎市のたいど。30分の無料相談から。">
+<meta name="theme-color" content="#fcf7ef">
+<meta property="og:title" content="LINE公式アカウントの仕組みづくり｜たいど">
+<meta property="og:description" content="お客さんとのやりとりを、いつもの LINE で。会員記録・予約・団体のお知らせ。30分の無料相談から。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://taido-design.jp/line/"><meta property="og:site_name" content="たいど"><meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://taido-design.jp/assets/og-line.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="たいど LINE公式アカウントの仕組みづくり">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://taido-design.jp/line/">
+<link rel="icon" href="../assets/favicon-card.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/zenkaku-500.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&#]edit\b/.test(location.search+location.hash)){document.documentElement.classList.add("anim");setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.documentElement.classList.remove("anim")},3000)}</script>
+<link rel="stylesheet" href="../style.css?v=h2">
+<link rel="stylesheet" href="../line/line.css?v=6">
+<script src="../script.js?v=h1" defer></script>
+</head>
+<body class="page-line v3" data-line-url="https://line.me/R/ti/p/@914vzoom" data-line-id="@914vzoom" data-count="">
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-line" viewBox="0 0 32 32"><path d="M10 3.5h12a2.5 2.5 0 0 1 2.5 2.5v20a2.5 2.5 0 0 1-2.5 2.5H10A2.5 2.5 0 0 1 7.5 26V6A2.5 2.5 0 0 1 10 3.5z"/><path d="M14 7h4"/><path class="b" d="M11 12.5h6.5M14.5 17h6.5M11 21.5h5"/></symbol>
+<symbol id="i-db" viewBox="0 0 32 32"><path d="M6 8c0-2 4.5-3.5 10-3.5S26 6 26 8v16c0 2-4.5 3.5-10 3.5S6 26 6 24z"/><path d="M6 8c0 2 4.5 3.5 10 3.5S26 10 26 8"/><path class="b" d="M6 16c0 2 4.5 3.5 10 3.5S26 18 26 16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 32 32"><path d="M5 8h22v19H5z"/><path d="M5 13h22M11 5v5M21 5v5"/><path class="b" d="M12 20l3 3 6-6"/></symbol>
+<symbol id="i-group" viewBox="0 0 32 32"><path d="M16 6.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z"/><path d="M8 11.5a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM24 11.5a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/><path class="b" d="M3.5 26c.6-3.6 2.4-5.5 4.5-5.5M28.5 26c-.6-3.6-2.4-5.5-4.5-5.5M9.5 27c.8-5 3.4-7.5 6.5-7.5s5.7 2.5 6.5 7.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 32 32"><path d="M8 5h16v22H8z"/><path d="M12 11h8M12 16h8"/><path class="b" d="M12 22l2.5 2.5L20 19"/></symbol>
+<symbol id="i-mail" viewBox="0 0 32 32"><path d="M4 8h24v16H4z"/><path class="b" d="M4.5 9l11.5 8.5L27.5 9"/></symbol>
+<symbol id="i-key" viewBox="0 0 32 32"><path d="M11 10.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11z"/><path class="b" d="M16.5 16H28M24 16v4M28 16v5"/></symbol>
+<symbol id="i-stop" viewBox="0 0 32 32"><path d="M4 22h24"/><path d="M6 22v-6h7v6M15 22V11h7v11"/><path class="b" d="M26 6v20"/></symbol>
+<symbol id="i-door" viewBox="0 0 32 32"><path d="M8 27V5h13v22"/><path d="M4 27h24"/><path class="b" d="M21 9l5 2v16"/><path d="M17 16v1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 28s-8.5-8.2-8.5-14.5a8.5 8.5 0 0 1 17 0C24.5 19.8 16 28 16 28z"/><path class="b" d="M16 10.5a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/></symbol>
+<symbol id="i-play" viewBox="0 0 32 32"><path d="M11 8v16l13-8z"/></symbol><symbol id="i-pause" viewBox="0 0 32 32"><path d="M11 8v16M21 8v16"/></symbol></defs></svg>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="band" aria-hidden="true"></div>
+<header class="site-header">
+<a class="brand" href="../"><img src="../assets/taido-logo-line.svg" alt="たいど（トップへ）" width="297" height="100"></a>
+<nav aria-label="LINE公式アカウントの仕組みづくり"><a href="../line/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-line"/></svg><span>一覧</span></a><a href="../line/kiroku/"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>会員記録</span></a><a href="../line/yoyaku/"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>予約</span></a><a href="../line/chiiki/"><svg class="ic" aria-hidden="true"><use href="#i-group"/></svg><span>地域団体</span></a><a href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>相談する</span></a></nav>
+</header>
+<main id="main">
+<section class="hero v3-hero" id="top" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="kicker">たいど ／ LINE公式アカウントの仕組みづくり</p>
+<h1 id="hero-title">お客さんとのやりとりを、<br>いつもの LINE で。</h1>
+<p class="hero-lead">「あと何回？」への返事、予約の確定、団体のお知らせ。いま電話や紙で手間をかけていることを、お客さんがふだん使っている LINE の中で済むようにします。お客さんがアプリを入れる必要はありません。</p>
+<div class="actions">
+<a class="cta cta-line" data-line href="https://line.me/R/ti/p/@914vzoom" target="_blank" rel="noopener noreferrer">LINEで相談する（30分無料）</a>
+<a class="more" href="#lps">できることを見る</a>
+</div>
+<p class="hero-for">小さなお店・教室・地域の団体のかたへ。山梨県韮崎市から。近くなら伺います。</p>
+<p class="hero-when">いまは相談と見積もりを受け付けています。作り始めは2027年1月からの予定です。</p>
+</div>
+<figure class="hero-figure hv">
+<video autoplay muted loop playsinline preload="metadata" poster="../assets/line/hero-poster.jpg?v=6" width="1280" height="720" aria-label="朝の教室の受付。カウンターのお茶から湯気が立つイメージ映像"><source src="../assets/line/hero.mp4?v=6" type="video/mp4"></video>
+<button class="hv-btn" type="button" data-s="pause" aria-label="映像を止める"><svg class="ic" aria-hidden="true"><use class="u-pause" href="#i-pause"/><use class="u-play" href="#i-play"/></svg></button>
+</figure>
+</section>
+<section class="sec " id="issues" aria-labelledby="issues-title">
+<p class="label"><span class="en">ISSUES</span><span class="t">こんなこと、ありませんか</span></p>
+<h2 id="issues-title">毎日の、<br>小さな手間。</h2>
+<ul class="pcards">
+<li><img class="" src="../assets/line/before-kiroku-1600.jpg?v=6" srcset="../assets/line/before-kiroku-800.jpg?v=6 800w, ../assets/line/before-kiroku-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="机の上の紙の回数券とスタンプ" loading="lazy" decoding="async"><p>「あと何回でしたっけ？」と聞かれるたびに、紙のカードや表を探している。</p></li>
+<li><img class="" src="../assets/line/before-yoyaku-1600.jpg?v=6" srcset="../assets/line/before-yoyaku-800.jpg?v=6 800w, ../assets/line/before-yoyaku-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="お店のカウンターの予約の台帳と電話" loading="lazy" decoding="async"><p>予約の電話や DM を手帳に書き写して、確認の連絡を返している。</p></li>
+<li><img class="" src="../assets/line/before-chiiki-1600.jpg?v=6" srcset="../assets/line/before-chiiki-800.jpg?v=6 800w, ../assets/line/before-chiiki-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="公民館の掲示板に貼られたたくさんの紙" loading="lazy" decoding="async"><p>団体の連絡が、担当の人の個人の LINE と掲示板の紙に頼っている。</p></li>
+</ul>
+</section>
+<section class="sec " id="lps" aria-labelledby="lps-title">
+<p class="label"><span class="en">WHAT</span><span class="t">できること</span></p>
+<h2 id="lps-title">困りごとに合わせて、<br>3つの仕組み。</h2>
+<ul class="scards"><li><a class="scard" href="kiroku/"><img class="" src="../assets/line/kiroku-1600.jpg?v=6" srcset="../assets/line/kiroku-800.jpg?v=6 800w, ../assets/line/kiroku-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="ピラティス教室の受付でスマホを持つ人の後ろ姿" loading="lazy" decoding="async"><div class="scard-b"><h3>会員さんが、自分で<br>残り回数を見られる</h3><p>回数券の残り・来た日・教室からのメモを、会員さんが LINE からいつでも見られます。</p><p class="scard-who">教室・スクール・サロン・サークル</p><p class="scard-p"><span class="n">330,000</span>円〜<small>はじめに作る・税込</small></p><p class="scard-go">くわしく見る</p></div></a></li><li><a class="scard" href="yoyaku/"><img class="" src="../assets/line/yoyaku-1600.jpg?v=6" srcset="../assets/line/yoyaku-800.jpg?v=6 800w, ../assets/line/yoyaku-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="陶芸の工房でスマホを持つ店主の手元" loading="lazy" decoding="async"><div class="scard-b"><h3>予約を LINE で受けて、<br>確かめてから確定</h3><p>お客さんは空いている日を選んで仮予約。お店は内容を確かめてから「確定」。前の日の知らせも LINE で。</p><p class="scard-who">体験・工房・サロン・教室</p><p class="scard-p"><span class="n">165,000</span>円〜<small>はじめに作る・税込</small></p><p class="scard-go">くわしく見る</p></div></a></li><li><a class="scard" href="chiiki/"><img class="" src="../assets/line/chiiki-1600.jpg?v=6" srcset="../assets/line/chiiki-800.jpg?v=6 800w, ../assets/line/chiiki-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="子ども食堂の準備ができた長机。おにぎりとお味噌汁が並ぶ" loading="lazy" decoding="async"><div class="scard-b"><h3>団体のお知らせを、<br>人が代わっても続く形に</h3><p>開催日のお知らせや、よくある質問への返事を、団体の LINE で。引き継ぎの手順書もつけます。</p><p class="scard-who">子ども食堂・NPO・地区の会</p><p class="scard-p"><span class="n">100,000</span>円〜<small>はじめに作る・税込</small></p><p class="scard-go">くわしく見る</p></div></a></li></ul><p class="note">金額は、はじめに作る費用（税込）です。月々の利用料が別にかかることがあり、見積書に分けて書きます。どれにも当てはまらなくても、まず30分話してみてください。いまの困りごとに合わせて、組み合わせや別の形も考えます。</p>
+</section>
+<section class="sec " id="member" aria-labelledby="member-title">
+<p class="label"><span class="en">FOR CUSTOMERS</span><span class="t">お客さんから見ると</span></p>
+<h2 id="member-title">新しいアプリは、いらない。<br>いつもの LINE から。</h2>
+<div class="split">
+<figure class="split-fig"><img class="" src="../assets/line/member-1600.jpg?v=6" srcset="../assets/line/member-800.jpg?v=6 800w, ../assets/line/member-1600.jpg?v=6 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="900" alt="駅のベンチで、膝の上のスマホを両手で持って見ている人の手元。画面には残り回数の見本" loading="lazy" decoding="async"></figure>
+<ol class="steps3">
+<li><p class="flow-no">01</p><h3>友だちに追加する</h3><p>お店・団体の LINE公式アカウントを友だちに追加します。LINE のほかに、新しいアプリはいりません。</p></li>
+<li><p class="flow-no">02</p><h3>はじめに一度、確認する</h3><p>はじめてページを開くときに「許可する」を押します。会員さんの記録なら、お店で QR コードを読むなど、本人の確認も一度だけ。</p></li>
+<li><p class="flow-no">03</p><h3>メニューから、自分のページへ</h3><p>トークの下のメニューから、自分の記録や予約が開きます。予約が決まった、お知らせが出た、といったときは LINE に届きます。</p></li>
+</ol>
+</div>
+</section>
+<section class="sec " id="change" aria-labelledby="change-title">
+<p class="label"><span class="en">CHANGE</span><span class="t">使い始めると</span></p>
+<h2 id="change-title">お客さんが、<br>自分で確かめられる。</h2>
+<ul class="feat"><li><h3>「あと何回？」を、お客さんが自分で</h3><p>残り回数や次の予定を、お客さんが LINE から自分で見られるようにします。</p></li><li><h3>LINE から来た予約が、一覧に並ぶ</h3><p>LINE から届いた予約や記録は、一覧で確かめられます。電話で受けた分も、同じ一覧に入れられるように作れます。</p></li><li><h3>夜や休みの日も、受け付ける</h3><p>仮予約や確認は、お客さんの好きな時間に。返事は、お店の都合のいい時間に。</p></li><li><h3>人が代わっても、続く</h3><p>担当の人の個人の LINE ではなく、お店・団体の LINE公式アカウントで動くので、人が代わっても引き継げます。</p></li></ul>
+</section>
+<section class="sec " id="trust" aria-labelledby="trust-title">
+<p class="label"><span class="en">PROMISE</span><span class="t">安心して頼めるように</span></p>
+<h2 id="trust-title">あなたのお店の<br>LINE で作る。</h2>
+<ul class="feat feat3"><li><h3>やめても、友だちは残る</h3><p>LINE公式アカウントは、あなたのお店・団体の名前で作ります。保守をやめても、アカウントと友だちはそのまま手元に残ります。</p></li><li><h3>費用は、先に確かめられる</h3><p>作る費用と、毎月かかる費用を、契約の前に見積書で確かめられます。毎月の保守は、頼むかどうか選べます。</p></li><li><h3>会って、一緒に触って決める</h3><p>韮崎・北杜・南アルプスあたりなら伺います。試しの画面を一緒に触りながら作ります。遠くてもオンラインで。</p></li></ul>
+</section>
+<section class="sec " id="works" aria-labelledby="works-title">
+<p class="label"><span class="en">WORKS</span><span class="t">作例</span></p>
+<h2 id="works-title">たいどが自分で作って、<br>試した仕組み。</h2>
+<div class="work-np">
+<a class="np-logo" href="https://nirareba0.github.io/toi-site/" target="_blank" rel="noopener noreferrer"><img src="../assets/nandepost-lockup-h.png" alt="なんでポスト（サイトを新しいタブで開く）" width="720" height="180" loading="lazy"></a>
+<div class="np-body">
+<p class="np-lead">トークで問いに答えると、その人だけのノートに残る。サイトに載ると「載ったよ」が LINE に届く。たいどが一から作って試した仕組みです。本人が自分の記録を見返す、変わったら知らせる、といったところが、会員さんの記録や団体のお知らせと共通しています。</p>
+<p class="note">なんでポスト（たいどが運営する、中高生向けの問いの LINE）は、たいどが自分で作った作例で、お客さんに納めた実績ではありません。試しの端末で最後まで通した段階で、一般への公開は準備中です。</p>
+<div class="actions"><a class="more more-out" href="https://nirareba0.github.io/toi-site/" target="_blank" rel="noopener noreferrer">なんでポストのサイトを見る</a></div>
+</div>
+</div>
+</section>
+<section class="sec " id="process" aria-labelledby="process-title">
+<p class="label"><span class="en">PROCESS</span><span class="t">進め方</span></p>
+<h2 id="process-title">はじめの30分は、<br>無料です。</h2>
+<ol class="proc proc4"><li><p class="proc-no">01</p><h3>30分の無料相談<span class="proc-tag">無料</span></h3><p>LINEでひとこと送ってください。オンラインか、韮崎の近くなら伺います。困りごとを聞いて、すでにあるサービスで足りるかも一緒に見ます。</p></li><li><p class="proc-no">02</p><h3>見積もり</h3><p>作るもの・値段・使い始める日を、見積書にしてお出しします。費用はここで先に決まります。</p></li><li><p class="proc-no">03</p><h3>一緒に触りながら作る</h3><p>途中で試しの画面をお渡しします。実際に触ってもらい、使いにくいところを直していきます。</p></li><li><p class="proc-no">04</p><h3>使い始める</h3><p>使い方の説明書をつけてお渡しします。そのあとの保守（月11,000円〜）は、頼むかどうか選べます。</p></li></ol>
+</section>
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+<p class="label"><span class="en">FAQ</span><span class="t">よく聞かれること</span></p>
+<h2 id="faq-title">頼む前に。</h2>
+<div class="faq-list"><details><summary>お客さんに、何かしてもらう必要はありますか？</summary><p>お店・団体の LINE公式アカウントを友だちに追加してもらい、はじめてページを開くときに、LINE の確認画面で「許可する」を押してもらいます。会員さんの記録を見る仕組みなら、はじめに一度だけ本人の確認（お店で QR コードを読んでもらうなど）をします。LINE のほかに新しいアプリを入れたり、パスワードを作ったりする必要はありません。</p></details><details><summary>いま使っている LINE公式アカウントに、足せますか？</summary><p>いまの設定と、ほかにつないでいるサービスを見てから提案します。友だちはそのまま引き継げるように作るのが基本です。ほかの会社の配信ツールを使っているときは、先に影響を調べてお伝えします。</p></details><details><summary>毎月、いくらかかりますか？</summary><p>たいどの保守を頼むなら月11,000円〜（任意）です。ほかに、LINE公式アカウントの月額（無料のプランもあります）と、仕組みを動かすサービスの利用料がかかることがあります。どちらも、かかるかどうかと金額を見積書に分けて書きます。</p></details><details><summary>パソコンが苦手でも、使えますか？</summary><p>ふだんの操作は、スマホで済むように作るのを基本にしています。お渡しするときに一緒に操作して、説明書もつけます。</p></details><details><summary>効果は約束されますか？</summary><p>予約の数や売上、友だちの数などの数字は約束しません。約束するのは、見積書に書いた仕組みを作って、使える形でお渡しすることです。</p></details><details><summary>いつから頼めますか？</summary><p>いまは相談と見積もりを受けています。作り始めは2027年1月からの予定です。使い始めたい時期があれば、相談のときに教えてください。</p></details></div>
+</section>
+<section class="sec maker" id="maker" aria-labelledby="maker-title">
+<p class="label"><span class="en">MAKER</span><span class="t">作る人</span></p>
+<h2 id="maker-title">相談から保守まで、<br>同じ一人が。</h2>
+<div class="maker-in">
+<p>作るのは、山梨県韮崎市の個人事業「たいど」の西村直樹です。組織づくり・広告企画と、LINE の仕組みづくりをしています。相談・作る・お渡し・保守まで、同じ一人が受けるので、話がずれません。韮崎・北杜・南アルプスあたりなら、お店や団体に伺って、画面を一緒に触りながら決めます。遠くてもオンラインで。</p>
+<p class="maker-go"><a href="../#about">作り手について（たいどのトップへ）</a></p>
+</div>
+</section>
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+<p class="label"><span class="en">CONTACT</span><span class="t">相談する</span></p>
+<h2 id="contact-title">まず、<br>30分話してみる。</h2>
+<p class="sec-lead">まだ何を作るか決まっていなくても大丈夫です。お店や団体のことと、いま困っていることを、LINEでひとこと送ってください。30分の無料相談で、作るならどこまで要るか、すでにあるサービスで足りるかを一緒に整理します。</p>
+<div class="send-ex"><p class="send-k">送る文の例</p><p class="send-t">「教室をやっています。残り回数を会員さんが見られるようにしたいです」</p><p class="send-t">「体験の予約を、内容を確かめてから確定したいです」</p><p class="send-t">「子ども食堂のお知らせを、LINE でも出したいです」</p></div>
+<div class="contact-ways one">
+<a class="way-btn way-line" data-line href="https://line.me/R/ti/p/@914vzoom" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-line"/></svg><span><strong>LINEで相談する</strong><small>たいどの LINE（@914vzoom）を友だちに追加して、ひとこと送ってください</small></span></a>
+</div>
+<p class="note">LINE は新しいタブで開きます。いただいた内容は、返信と相談のご案内にだけ使います（<a href="../privacy.html">個人情報の扱い</a>）。LINE を使っていないかたは <a href="https://docs.google.com/forms/d/e/1FAIpQLSd0KixjZ9qp4IN2YhDHNsjw01QhMLWU0YslcL0QJP-TNa-7_g/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a> からどうぞ。</p>
+</section>
+</main>
+<footer class="site-footer">
+<img src="../assets/taido-logo-line.svg" alt="たいど" width="297" height="100">
+<p>たいどを整える ／ 組織づくり・広告企画<br>西村直樹（山梨県韮崎市・全国オンライン）</p>
+<p class="copy"><a href="../line/">LINE公式アカウントの仕組みづくり</a>　<a href="../">たいど トップ</a>　<a href="../privacy.html">個人情報の扱い</a>　<a href="../tokushoho.html">特定商取引法に基づく表示</a>　© 2026 西村直樹</p>
+<p class="tm">写真と映像はイメージです（AI で生成）。スマホの画面は見本で、名前・日付はすべて架空です。<br>本サービスは、たいどが提供する独立したサービスです。LINEヤフー株式会社が提供・認定するサービスではありません。LINEはLINEヤフー株式会社の登録商標です。</p>
+</footer>
+<script>
+document.querySelectorAll('.hv').forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.hv-btn');if(!v||!b)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.dataset.s='play';b.setAttribute('aria-label','映像を再生する')}
+b.addEventListener('click',function(){if(v.paused){v.play();b.dataset.s='pause';b.setAttribute('aria-label','映像を止める')}else{v.pause();b.dataset.s='play';b.setAttribute('aria-label','映像を再生する')}})});
+</script>
+</body></html>
