@@ -174,7 +174,8 @@ main>section{padding-left:var(--gut);padding-right:calc(var(--gut) + var(--band)
 
 /* responsive */
 @media (max-width:1000px){
-  .site-header nav span{display:none}
+  /* 字は見た目だけ隠す（読み上げにはリンクの名前として残す・2026-12-03 レビュー M4） */
+  .site-header nav span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .works{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -706,8 +707,8 @@ button.cta-btn{font:inherit;font-weight:500;letter-spacing:.16em;font-size:20px;
   .page-top .creed div{grid-template-columns:minmax(0,1fr)}
   .page-top .one{margin-top:40px}
   /* スマホでは右端の青い帯を出さない（6px だと表示のずれに見える、と採点者6人中4人）。PC は名刺と同じ帯を残す */
-  .page-top{--band:0px}
-  .page-top .band{display:none}
+  .page-top,.page-line{--band:0px}
+  .page-top .band,.page-line .band{display:none}
   /* 2周目（スマホ）: 最初の画面に作ったものが入るように詰める */
   .page-top .hero-v2 h1.h1-long{font-size:34px}
   .page-top .hero-v2 .hero-lead{margin-top:16px}
@@ -731,8 +732,8 @@ button.cta-btn{font:inherit;font-weight:500;letter-spacing:.16em;font-size:20px;
   .page-top .one{margin-top:32px;padding-top:24px}
   .page-top .values-h{margin-top:32px!important}
   /* 下の固定ボタンは、最初の画面のボタンが見えなくなってから出す */
-  .page-top .mbar{transform:translateY(105%);transition:transform .25s ease}
-  .page-top.mbar-on .mbar{transform:none}
+  .page-top .mbar,.page-line .mbar{transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  .page-top.mbar-on .mbar,.page-line.mbar-on .mbar{transform:none;visibility:visible;transition:transform .25s ease}
   .page-top .mbar a:first-child{font-weight:400}
 }
 /* つくったものの並び（2026-11-30 本人: 予約ページを外し、hitoiro とこども食堂のチラシを足す）。ご依頼の仕事を先に */
@@ -782,3 +783,75 @@ button.cta-btn{font:inherit;font-weight:500;letter-spacing:.16em;font-size:20px;
   .page-top .loop-back{margin-top:14px;text-align:left}
   .page-top .loop-src{margin-top:10px}
 }
+/* ===== 会ったあとの裏付け＋事業領域の LP（2026-12-03・body.page-top。LP は body.page-top.page-area） ===== */
+.page-top .areas{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.page-top .area-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:18px}
+.page-top .area-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:20px clamp(18px,2.4vw,28px);background:var(--paper2);border:1px solid var(--rule);border-top:3px solid var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.page-top .area-card .ic-l{width:44px;height:44px}
+.page-top .area-card .b{stroke:var(--blue)}
+.page-top .area-body{display:flex;flex-direction:column;gap:4px}
+.page-top .area-body strong{font-size:clamp(18px,1.8vw,21px);font-weight:500;letter-spacing:.1em;line-height:1.5}
+.page-top .area-body span{font-size:14px;line-height:1.75;color:var(--muted)}
+.page-top .area-go{font-size:13px;letter-spacing:.14em;color:var(--blue);white-space:nowrap}
+.page-top .area-go::after{content:" →"}
+.page-top .area-card:hover{border-top-color:var(--blue);transform:translateY(-3px)}
+@media (max-width:760px){
+  .page-top .areas{padding-top:26px}
+  .page-top .area-cards{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  .page-top .area-card{grid-template-columns:auto minmax(0,1fr);padding:16px 16px 14px}
+  .page-top .area-card .area-go{grid-column:2}
+}
+/* 事業領域の LP */
+.page-area .lp-hero{padding-bottom:clamp(8px,2vw,24px)}
+.page-area .lp-hero .hero-lead{max-width:32em}
+.page-area .crumb{font-size:13px;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.page-area .crumb a{color:inherit}
+.page-area .menu-lp{margin-top:24px}
+.page-area .menu-lp li p{color:#45423c}
+.page-area .lp-other{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;margin-top:8px;padding:22px clamp(18px,2.4vw,28px);background:var(--paper2);border:1px solid var(--rule);text-decoration:none}
+.page-area .lp-other strong{display:block;font-size:18px;font-weight:500;letter-spacing:.1em}
+.page-area .lp-other span{font-size:14px;color:var(--muted)}
+.page-area .lp-other .area-go{font-size:13px;letter-spacing:.14em;color:var(--blue)}
+.page-area .lp-other .area-go::after{content:" →"}
+.page-area .voices{grid-template-columns:minmax(0,1fr);max-width:760px}
+.page-area .lp-steps{counter-reset:none}
+.page-area .lp-note-strong{margin-top:22px;padding:16px 20px;border-left:3px solid var(--blue);background:var(--paper2);font-size:15px;line-height:1.9;max-width:44em}
+@media (max-width:760px){
+  .page-area .lp-other{grid-template-columns:minmax(0,1fr)}
+}
+.page-area .works-v2 .work2-side{grid-column:span 5}
+@media (max-width:1000px){.page-area .works-v2 .work2-side{grid-column:span 12}}
+/* スマホのトップは町の写真を1枚に（裏付けに絞って短く・2026-12-03）。PC は3枚 */
+@media (max-width:760px){.page-top:not(.page-area) .scenes figure:nth-child(n+2){display:none}}
+/* LINE の LP: 下の文字リンクも指で押せる高さに（2026-12-03） */
+.page-line .site-footer .copy a{display:inline-block;min-height:24px}
+.page-line .kicker a,.page-line main .note a{display:inline-block;min-height:24px}
+/* 2回目（2026-12-03）: 作ったものを、事業領域ごとにまとめる。まとまりの頭が LP への入口 */
+.page-top .area-group{margin-top:26px}
+.page-top .area-group+.area-group{margin-top:clamp(44px,6vw,80px)}
+.page-top .area-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:4px 20px;padding-bottom:12px;border-bottom:1.5px solid var(--ink);text-decoration:none}
+.page-top .area-head strong{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:.1em;line-height:1.5}
+.page-top .area-head>span:first-child>span{display:block;font-size:14px;line-height:1.7;color:var(--muted)}
+.page-top .area-head:hover strong{color:var(--blue)}
+.page-top .area-group .works-v2{margin-top:24px}
+.page-top .works-v2 .work2-side{grid-column:span 5}
+.page-top .hero-lead a{text-decoration-color:var(--blue);text-underline-offset:.25em}
+.page-top .values-more{margin-top:48px}
+.page-top .values-more>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;margin-top:0!important}
+.page-top .values-more>summary::-webkit-details-marker{display:none}
+.page-top .values-more>summary::after{content:"＋ 開く";font-size:12px;letter-spacing:.12em;color:var(--blue)}
+.page-top .values-more[open]>summary::after{content:"− 閉じる"}
+.page-top .service{padding-top:clamp(56px,6vw,96px)}
+@media (max-width:1000px){.page-top .works-v2 .work2-side{grid-column:span 12}}
+@media (max-width:760px){
+  .page-top .area-group{margin-top:16px}
+  .page-top .area-group+.area-group{margin-top:40px}
+  .page-top .area-group .works-v2{margin-top:16px}
+  .page-top .area-head strong{font-size:19px}
+  .page-top .values-more{margin-top:32px}
+}
+.page-area .hero-v2{grid-template-columns:minmax(0,1fr)}
+.page-area .lp-by{margin-bottom:18px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+/* 3周目: 領域の見出しの下の「頼めるもの」を、1つずつの札にして一覧に見せる（採点者3人中2人が「トップで頼めるものの一覧が見えない」） */
+.page-top .area-head>span:first-child>.area-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.page-top .area-items>span{display:inline-block;font-size:13.5px;line-height:1.6;letter-spacing:.04em;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px}

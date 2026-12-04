@@ -87,7 +87,7 @@
 .mk-days span{flex:1;border:1px solid var(--rule);border-radius:8px;text-align:center;padding:3px 0;font:500 15px/1.25 var(--en)}
 .mk-days small{display:block;font:400 11px/1.4 var(--jp)}
 .mk-days span.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.mk-days span.off,.mk-slots span.off{color:#8c8578;border-color:var(--rule)}
+.mk-days span.off,.mk-slots span.off{color:#6f695e;border-color:var(--rule)}
 .mk-slots span{flex:1;border:1px solid var(--ink);border-radius:6px;text-align:center;padding:4px 0;font-size:12px}
 .mk-slots span.on{background:var(--ink);color:var(--paper)}
 .mk-go{background:var(--ink);color:var(--paper);text-align:center;border-radius:999px;padding:8px;font-weight:500;margin-top:2px}
@@ -382,3 +382,5 @@
 .v3-hero .hero-figure img,.v3-hero .hero-figure video{max-width:none;margin:0}
 .hp-mock.l{right:auto;left:-8px}
 @media (max-width:760px){.hp-mock.l{left:8px}}
+/* 最初の絵のそばにも、AI で作ったイメージだと書く（2026-12-03・レビュー16） */
+.hv-ai{position:absolute;left:10px;top:10px;font-size:11px;line-height:1.6;letter-spacing:.04em;background:rgba(20,20,20,.72);color:#fff;padding:2px 9px;border-radius:999px}

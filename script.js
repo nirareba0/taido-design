@@ -38,9 +38,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 if(!editing&&!document.body.classList.contains('page-diag')){
   const bar=document.createElement('nav');bar.className='mbar';bar.setAttribute('aria-label','すぐに相談する');
   // 公式LINE の仕組みづくりのページ（body.page-line）は、LINE の相談だけを出す
-  if(document.body.classList.contains('page-line')){bar.classList.add('one');bar.innerHTML='<a data-line href="'+(lineUrl||'#')+'" target="_blank" rel="noopener noreferrer">LINEで相談する（はじめの30分は無料）</a>'}
+  if(document.body.classList.contains('page-line')){bar.classList.add('one');bar.innerHTML='<a data-line href="'+(lineUrl||'#')+'" target="_blank" rel="noopener noreferrer">LINEで相談する（はじめての相談は無料）</a>';
+    // 最初の画面の LINE ボタンが見えているあいだは出さない（同じ文が2つ重なるため。2026-12-03）
+    const hc=document.querySelector('.v3-hero .cta');
+    if(hc&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('mbar-on',!e.isIntersecting))).observe(hc);else document.body.classList.add('mbar-on')}
   // トップ（body.page-top）は、LINE と予約。最初の画面のボタンが見えているあいだは出さない（2026-11-30）
-  else if(document.body.classList.contains('page-top')){bar.innerHTML='<a data-line href="'+(lineUrl||'#')+'" target="_blank" rel="noopener noreferrer">LINEで相談</a><a href="yoyaku/soudan/" data-book>相談の日を選ぶ</a>';
+  else if(document.body.classList.contains('page-top')){bar.innerHTML='<a data-line href="'+(lineUrl||'#')+'" target="_blank" rel="noopener noreferrer">LINEで相談</a><a href="'+(document.body.dataset.root||'')+'yoyaku/soudan/" data-book>相談の日を選ぶ</a>';
     const ha=document.querySelector('.hero-actions');
     if(ha&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('mbar-on',!e.isIntersecting))).observe(ha);else document.body.classList.add('mbar-on')}
   else bar.innerHTML='<a href="'+(document.getElementById('check')?'#check':'shindan.html')+'">意識度チェック（3分）</a><a data-line href="'+(lineUrl||'#')+'" target="_blank" rel="noopener noreferrer">LINEで相談</a>';

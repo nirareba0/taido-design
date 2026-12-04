@@ -3,7 +3,7 @@
 //   直した内容はこのブラウザにだけ残る（localStorage）。公開されるのは「HTML を書き出す」で保存した index.html を
 //   サイトのフォルダに置き換えたときだけ。「変更点をコピー」は AI に渡す用の一覧。
 (()=>{'use strict';
-const KEY='taido-edits-v2';// v2: 2026-11-30 にトップの節を組み替えたので、前の版で直した字が別の場所に当たらないよう鍵を替えた
+const KEY='taido-edits-v3:'+location.pathname;// v3: 2026-12-03 トップを組み替え、事業領域の LP を足した。ページごとに鍵を分ける。// v2: 2026-11-30 にトップの節を組み替えたので、前の版で直した字が別の場所に当たらないよう鍵を替えた
 const SEL='h1,h2,h3,p,li:not(:has(p,h3)),dt,dd,summary,.cta,.more,.work-name,.work-kind,.site-header nav span,.en,.t';
 const editing=/[?&#]edit\b/.test(location.search+location.hash);
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};

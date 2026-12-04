@@ -2,9 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>相談の予約｜たいど</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon-card.svg" type="image/svg+xml">
 <style>
-:root{--paper:#fcf7ef;--card:#fff;--ink:#141414;--muted:#5b574f;--rule:#ddd5c5;--accent:#c0603a;--accent2:#f5e4d8;--off:#eee8dc}
+:root{--paper:#fcf7ef;--card:#fff;--ink:#141414;--muted:#5b574f;--rule:#ddd5c5;--accent:#b05530;--accent2:#f5e4d8;--off:#eee8dc}
 *{box-sizing:border-box}
+html{scroll-padding-bottom:140px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.03em}
 .wrap{max-width:560px;margin:0 auto;padding:20px 16px 150px}
 .k{font-size:13px;color:var(--accent);letter-spacing:.14em;font-weight:600;margin:0}
@@ -24,7 +26,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .grid .w{font-size:12px;color:var(--muted);padding:2px 0}
 .grid .w:first-child{color:#b3261e}.grid .w:nth-child(7){color:#1d4ed8}
-.d{aspect-ratio:1/1;min-width:0;width:100%;padding:0;border:0;border-radius:10px;background:transparent;font:600 15px/1 inherit;font-family:inherit;color:#b9b1a3;display:grid;place-items:center;position:relative}
+.d{aspect-ratio:1/1;min-width:0;width:100%;padding:0;border:0;border-radius:10px;background:transparent;font:600 15px/1 inherit;font-family:inherit;color:#767065;display:grid;place-items:center;position:relative}
 .d.ok{background:var(--accent2);color:var(--ink);cursor:pointer}
 .d.ok::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .d.sel{background:var(--accent);color:#fff}.d.sel::after{background:#fff}
@@ -47,7 +49,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .sum{font-size:13px;color:var(--muted);margin:0 0 8px;min-height:1.4em}
 .go{display:block;width:100%;border:0;border-radius:999px;background:var(--accent);color:#fff;font:700 17px/1 inherit;font-family:inherit;padding:16px 0;cursor:pointer;text-align:center;text-decoration:none}
 .go:disabled{opacity:.4}
-.go.line{background:#06c755}
+.go.line{background:#037a3a}
 .msg{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:16px;margin-top:12px;font-size:15px}
 .err{color:#b3261e;font-size:14px;margin:10px 0 0}
 .done .card{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:16px;margin:16px 0}
@@ -57,23 +59,24 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head><body>
-<div class="wrap" id="app">
+<main class="wrap" id="app">
 <p class="k">たいど</p>
 <h1>相談の予約</h1>
-<p class="lead">コーチングのこと、AI の導入や IT のこと。空いている時間から選んでください。1回60分、はじめてのご相談は無料です。</p>
+<p class="lead">ホームページやチラシ、LINE や予約の仕組み、コーチングのこと。空いている時間から選んでください。1回60分、はじめてのご相談は無料です。</p>
 <div id="body"><p class="loading">空いている時間を読み込んでいます…</p></div>
-<div class="alt" id="alt"><p>合う時間がないとき・うまく選べないときは、こちらからも予約できます。</p><a class="btn2" id="calendly" href="#" target="_blank" rel="noopener">Calendly で日時を選ぶ</a></div>
-<p class="note">書いていただいた内容は、日程の調整とご相談の準備にだけ使います。予定は西村のカレンダーに入ります。</p>
-</div>
-<div class="bar" id="bar" hidden><div class="in"><p class="sum" id="sum"></p><button class="go" id="go" disabled>この内容で予約する</button><p class="err" id="err" hidden></p></div></div>
+<div class="alt" id="alt"><p>合う時間がないとき・うまく選べないときは、こちらからも予約できます。</p><a class="btn2" id="calendly" href="#" target="_blank" rel="noopener">別の予約ページ（Calendly）で日時を選ぶ</a></div>
+<p class="note">書いていただいた内容は、日程の調整とご相談の準備にだけ使います。予定は西村のカレンダーに入ります。<a href="../../privacy.html" style="color:inherit">個人情報の扱い</a></p>
+</main>
+<div class="bar" id="bar" hidden><div class="in"><p class="sum" id="sum" aria-live="polite"></p><button class="go" id="go" disabled>この内容で予約する</button><p class="err" id="err" role="alert" hidden></p></div></div>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbyevzHDitgKhgKSizgf1Wur1HIUe7OdqDAUMUNemNcTbyyfuvQV-CVbkgQDt_E7EXcb/exec';
 const CALENDLY = 'https://calendly.com/zhishux876/60min';
 const LINE_OA = '%40914vzoom'; // たいどの公式アカウント（@914vzoom）
 const W = '日月火水木金土';
 const PURPOSES = [
+  // id は予約の仕組み（Apps Script）が受け取る値のまま。'ai' を制作と仕組みの相談に使う（2026-12-03【仮】。カレンダーには「AI導入・ITのこと」と入る）
+  { id: 'ai', t: 'ホームページ・チラシ・仕組みづくり', s: 'ホームページやチラシ、LINE や予約の仕組み、AI の使い方など' },
   { id: 'coaching', t: 'コーチング', s: 'これからのこと・仕事のこと・チームのこと' },
-  { id: 'ai', t: 'AI の導入・IT のこと', s: 'AI の使い方、LINE・ホームページ・パソコンなど' },
   { id: 'other', t: 'まだ決まっていない・そのほか', s: '話しながら決めましょう' },
 ];
 const PLACES = [
@@ -127,7 +130,14 @@ function calHtml(list) {
 
 function render() {
   keep();
+  const fa = document.activeElement, fk = fa && fa.closest && fa.closest('#body') ? (fa.id ? '#' + fa.id : ['data-purpose', 'data-ev', 'data-day', 'data-start', 'data-place', 'data-contact'].filter(k => fa.hasAttribute(k)).map(k => `[${k}="${fa.getAttribute(k)}"]`).join('')) : '';
   const list = st.slots;
+  // 空きが1つも無いときは、書く欄と下の帯を出さず、ほかの決め方をすぐ下に置く（2026-12-03・専門家の目 M2）
+  if (!list.length) {
+    $('#body').innerHTML = `<div class="msg"><strong>いま、このページで選べる空きがありません。</strong><br>次のどちらかで、相談の日を決められます。</div>
+    <div class="opts" style="margin-top:12px"><a class="go" href="${CALENDLY}" target="_blank" rel="noopener">別の予約ページ（Calendly）で日時を選ぶ</a><a class="go line" href="https://line.me/R/ti/p/${LINE_OA}" target="_blank" rel="noopener noreferrer">LINE で日を相談する</a></div>`;
+    $('#bar').hidden = true; $('#alt').hidden = true; return;
+  }
   const P = PLACES.find(p => p.id === st.place);
   let h = `<h2><b>1</b>ご相談の内容</h2>${opt(PURPOSES, st.purpose, 'data-purpose')}
   <h2><b>2</b>日時</h2>`;
@@ -161,6 +171,7 @@ function render() {
   if ($('#prev')) $('#prev').onclick = () => { st.month = months[months.indexOf(st.month) - 1]; render() };
   if ($('#next')) $('#next').onclick = () => { st.month = months[months.indexOf(st.month) + 1]; render() };
   ['#place', '#name', '#email', '#note'].forEach(s => { if ($(s)) $(s).oninput = () => { keep(); upd() } });
+  if (fk) { let n = $('#body').querySelector(fk); if (n && n.disabled) n = $('#prev:not([disabled])') || $('#next:not([disabled])'); if (n) n.focus() } // キーボードで選んだ所に戻す
   upd();
 }
 function keep() { [['#place', 'placeDetail'], ['#name', 'name'], ['#email', 'email'], ['#note', 'note']].forEach(([s, k]) => { if ($(s)) st[k] = $(s).value }) }
@@ -183,16 +194,20 @@ $('#go').onclick = async () => {
     if (/埋まり/.test(j.error || '')) { try { const r = await fetch(API + '?action=slots&kind=soudan'); st.slots = (await r.json()).slots || []; st.start = null; render() } catch (e) {} }
     upd(); return
   }
-  const text = ['【相談の予約をしました】', 'ご相談: ' + j.purpose, '日時: ' + j.label, '話し方: ' + j.place, 'お名前: ' + body.name].concat(body.note ? ['気になっていること: ' + body.note] : []).join('\n');
+  const purpose = (PURPOSES.find(p => p.id === body.purpose) || {}).t || j.purpose; // 画面の言葉で返す
+  const text = ['【相談の予約をしました】', 'ご相談: ' + purpose, '日時: ' + j.label, '話し方: ' + j.place, 'お名前: ' + body.name].concat(body.note ? ['気になっていること: ' + body.note] : []).join('\n');
   const lineUrl = 'https://line.me/R/oaMessage/' + LINE_OA + '/?' + encodeURIComponent(text);
   $('#bar').hidden = true;
-  document.querySelector('.wrap').innerHTML = `<div class="done"><p class="k">たいど</p><h1>予約しました</h1>
-  <div class="card"><dl><dt>ご相談</dt><dd>${esc(j.purpose)}</dd><dt>日時</dt><dd>${esc(j.label)}</dd><dt>話し方</dt><dd>${esc(j.place)}</dd><dt>お名前</dt><dd>${esc(body.name)}</dd></dl></div>
+  document.querySelector('.wrap').innerHTML = `<div class="done"><p class="k">たいど</p><h1 tabindex="-1" id="done-h">予約しました</h1>
+  <div class="card"><dl><dt>ご相談</dt><dd>${esc(purpose)}</dd><dt>日時</dt><dd>${esc(j.label)}</dd><dt>話し方</dt><dd>${esc(j.place)}</dd><dt>お名前</dt><dd>${esc(body.name)}</dd></dl></div>
   ${body.contact === 'line'
     ? `<p><strong>最後に、下のボタンで予約の内容を LINE に送ってください。</strong>送っていただくと、西村からトークで確認のご連絡をします（2日以内）。</p><a class="go line" href="${lineUrl}">予約の内容を LINE で送る</a>`
     : `<p>西村から、${esc(body.email)} に確認のご連絡をします（2日以内）。届かないときは、迷惑メールのフォルダも見てください。</p>`}
   <p class="hint" style="margin-top:16px">日時や話し方を変えたいときは、LINE のトークかメールでお知らせください。</p></div>`;
+  document.title = '予約しました｜' + document.title.split('｜').pop(); $('#done-h').focus();
 };
+// 下の帯の高さに合わせて、Tab の行き先とページの下の余白を空ける（帯は知らせが出ると伸びる。2026-12-03・専門家の目 N5）
+new ResizeObserver(() => { const b = $('#bar'), h = b.hidden ? 0 : b.offsetHeight; document.documentElement.style.scrollPaddingBottom = (h + 16) + 'px'; document.querySelector('.wrap').style.paddingBottom = h ? (h + 24) + 'px' : '' }).observe($('#bar'));
 main();
 </script>
 </body></html>

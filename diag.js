@@ -106,7 +106,7 @@ function result(){
   <div class="r-outside"><h3>外の人が入ると、早くなる</h3><p>たいどは、自分ではいちばん見えにくい技術です。スポーツにコーチがいるように、外から映してもらうと、気づくのも、決めるのも早くなります。社内では言いにくいことも、利害のない人になら話せます。</p><p class="g-svc">合いそうなしごと：${W.svc}</p></div>
   <div class="r-cta"><p>この結果をもとに、はじめての相談（60分・無料）で、あなたと職場のたいどの話を聞かせてください。</p>
   <div class="contact-ways"><a class="way-btn way-line" data-line href="${lineUrl}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-line"/></svg><span><strong>結果をLINEで送る</strong><small>友だち追加して、そのまま相談へ</small></span></a><a class="way-btn" href="${formUrl}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><strong>結果をフォームで送る</strong><small>レベルと点数が入った状態で開きます</small></span></a></div>
-  <p class="r-more"><a class="more" href="${document.getElementById('service')?'#service':'index.html#service'}">しごとを見る</a></p>
+  <p class="r-more"><a class="more" href="${document.getElementById("areas")?"#areas":"index.html#areas"}">しごとを見る</a></p>
   <p class="note">LINE・フォームに入るのはチェックの結果（レベルと点数）だけです。回答そのものは、どこにも送っていません。</p></div>
   <div class="r-foot"><a class="share" href="${shareUrl}" target="_blank" rel="noopener noreferrer">結果を X でシェアする ↗</a><button type="button" class="q-back r-again">もう一度やる</button></div>
   <p class="note">このチェックは心理検査ではありません。たいどを技術として見るための、きっかけです。</p>
