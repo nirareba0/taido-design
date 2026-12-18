@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おしごと相談窓口（AI整理）｜たいど（山梨県韮崎市）</title>
+<meta name="description" content="仕事のモヤモヤをメッセージ感覚で話しながら、A4 1枚の「相談まとめ」に整理します。外部クラウドAIには送らず、専用マシンの中だけで処理。終わったらメールやPDFで受け取れます。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fcf7ef">
+<style>
+:root{--paper:#fcf7ef;--ink:#141414;--mute:#5b574f;--line:#ddd5c5;--blue:#015ad2;--green:#245e53;--serif:"Yu Mincho","Hiragino Mincho ProN",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.band{height:4px;background:var(--blue)}
+.wrap{width:min(1120px,89%);margin:auto}
+header,nav,.brand,footer, .cta-row{display:flex;align-items:center;gap:26px}
+header,footer{justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:5px}
+header a,.btn-main{text-decoration:none}
+.brand{gap:18px}.brand strong{font:700 29px var(--serif);letter-spacing:.12em}
+.brand span,nav,footer,.cta-note{font-size:13px;color:var(--mute)}
+nav a:hover,.btn-sub:hover{color:var(--blue)}
+.hero,#sample,.who,#safe{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5%}
+.hero{padding:clamp(56px,7vw,108px) 0}
+.hero svg{width:100%;display:block}
+.sec-tag,.sample-head small{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--blue)}
+.sec-tag:before{content:"";display:inline-block;width:29px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}
+h1,h2{font-family:var(--serif);letter-spacing:.035em;line-height:1.55;margin:18px 0 24px}
+h1{font-size:clamp(33px,3.55vw,52px)}
+h2{font-size:clamp(26px,2.5vw,38px)}
+p,.promises span,.sbox{color:var(--mute);margin:0}
+.lead{max-width:31em;line-height:2}
+.status-pill{font-size:13px;color:var(--green);margin:28px 0 10px}
+.status-pill:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:9px}
+.offline{color:#89501c}
+.cta-row{gap:18px;flex-wrap:wrap}
+.btn-main{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;padding:15px 26px;border-radius:40px;background:var(--blue);color:white;font-weight:bold;box-shadow:0 5px 14px #015ad21c}
+.btn-main:hover{background:#0049af}
+.btn-sub{font-size:14px}.cta-note{margin-top:14px}
+section{padding:78px 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:44px}
+.num{color:var(--blue);font:italic 32px Georgia,serif}
+.num:before{content:"0"}h3{font-size:19px;margin:14px 0 8px}
+.step p,.promises span,.who p{font-size:15px}
+#sample{background:#ede9de;padding:72px 7%;border:0;grid-template-columns:.9fr 1.1fr;gap:9%}
+.sample{background:linear-gradient(105deg,#fffdf8,white);box-shadow:0 2px 3px #50371c15,0 18px 34px #50371c1c;transform:rotate(1.5deg);aspect-ratio:210/297;position:relative}
+.sample-top{height:4px;background:var(--blue)}
+.sample-body{padding:8% 9%}
+.sample-head strong,.sbox b,.promises strong{display:block;color:var(--ink)}
+.sample-head strong{font:700 21px/1.6 var(--serif);margin:12px 0 20px}
+.sbox{font-size:13px;line-height:1.8;border-top:1px solid var(--line);padding:12px 0}
+.sbox b{margin-bottom:4px;color:var(--green);font-size:14px}
+.sample-body:after{content:"たいど　 /　 1 of 1";display:block;text-align:right;color:var(--mute);font:12px var(--serif);margin-top:15px}
+#safe{grid-template-columns:1fr 1.65fr;align-items:start;border:0}
+.promises{list-style:none;margin:0;padding:0}
+.promises li+li{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.promises strong{margin-bottom:6px}
+.who{grid-template-columns:1fr auto;gap:10%}
+.who h2{margin:12px 0}.who p{margin-bottom:16px}
+footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+@media(max-width:860px){
+ .hero,#sample,.who,#safe,.steps{grid-template-columns:1fr;gap:28px}
+ .brand span,nav a:last-child{display:none}
+ header,nav{gap:16px}header{padding:15px 0}.brand strong{font-size:24px}
+ .hero{padding:38px 0 30px}.hero svg{max-width:340px;margin:auto}
+ h1{font-size:clamp(27px,8.55vw,40px);margin:12px 0 16px}
+ .lead{font-size:15px;line-height:1.9}.status-pill{margin-top:20px;font-size:12px}
+ .btn-main{width:100%;max-width:380px}.cta-row{gap:12px}
+ section{padding:48px 0}.steps{margin:24px 0 0}.step{position:relative;padding-left:52px}.num{position:absolute;left:0;top:0;font-size:27px}
+ h3{margin-top:0;font-size:17px}#sample{padding:36px 5%}.sample{transform:none;max-width:420px;margin:auto}
+ .sample-head strong{font-size:18px}.sample-body{padding:7%}.sample-head small{font-size:11px}
+ #safe h2{margin-bottom:0}footer{gap:12px}
+}
+</style>
+</head>
+<!-- 静的サイト（taido-design.jp/soudan-ai/）に置くときは data-app-url="https://soudan.taido-design.jp" を指定 -->
+<body data-app-url="https://desktop-k9c8uuu.tailc107b9.ts.net:10000">
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://taido-design.jp/"><strong>たいど</strong><span>山梨県韮崎市｜システムデザイナー</span></a>
+    <nav class="top-links">
+      <a href="#flow">使いかた</a>
+      <a href="#sample">届く1枚</a>
+      <a href="#safe">安心の仕組み</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="sec-tag">おしごと相談窓口</div>
+        <h1>お店の悩みを、<br>話しながら一枚に。</h1>
+        <p class="lead">「平日の予約を増やすには？」<br>AIとメッセージを交わすと、今の悩みと次に試せることが、A4一枚にまとまります。</p>
+        <div class="status-pill" id="liveBadge" role="status">相談窓口の状況を確認しています</div>
+        <div class="cta-row">
+          <a class="btn-main" id="startLink" href="/intake">無料で相談をはじめる　→</a>
+          <a class="btn-sub" href="#sample">まとめの見本を見る</a>
+        </div>
+        <p class="cta-note" id="ctaNote">登録不要。相談内容は外部のクラウドAIに送りません。</p>
+      </div>
+      <svg viewBox="0 0 480 350" aria-hidden="true" fill="none" stroke="#283d39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="337" cy="152" r="123" fill="#f5e7cb" stroke="none"/>
+        <path d="M16 297h448M49 306h316m14 0h36M89 317h85" stroke="#c7baa5"/>
+        <path d="M62 267C4 250 39 198 43 172S78 111 96 165s43 97-23 104" fill="#b6cdb2"/>
+        <path d="M69 296l2-112m-1 47-18-24m18 43 20-30"/>
+        <path d="M118 96h245v201H118z" fill="#fffdf8"/>
+        <path d="M111 84h259v15H111z" fill="#e7cda6"/>
+        <path d="M139 168h119v87H139zm142 0h60v129h-60z" fill="#dfefed"/>
+        <path d="M198 168v87m-64 0h129v7H134zm147 13h60v29h-60z" fill="#e7cda6"/>
+        <path d="M165 169v19m-15 14q15-30 30 0z" fill="#efb85e"/>
+        <path d="M290 235v14m13-44 16-16m-9 22 12-12m-112 10 14-14m-9 21 17-17" stroke="#fff" stroke-width="4"/>
+        <path d="M289 235v14M146 247h38m-33-13h23v5q0 16-23 9zm23 2q13-3 4 7h-4" fill="#fffdf8"/>
+        <path d="M118 100h27.2L125 145v6q-16.5 20-33 0v-6z" fill="#2769ba"/>
+        <path d="M145.2 100h27.2L158 145v6q-16.5 20-33 0v-6z" fill="#fffdf8"/>
+        <path d="M172.4 100h27.2L191 145v6q-16.5 20-33 0v-6z" fill="#2769ba"/>
+        <path d="M199.6 100h27.2L224 145v6q-16.5 20-33 0v-6z" fill="#fffdf8"/>
+        <path d="M226.8 100h27.2L257 145v6q-16.5 20-33 0v-6z" fill="#2769ba"/>
+        <path d="M254 100h27.2L290 145v6q-16.5 20-33 0v-6z" fill="#fffdf8"/>
+        <path d="M281.2 100h27.2L323 145v6q-16.5 20-33 0v-6z" fill="#2769ba"/>
+        <path d="M308.4 100h27.2L356 145v6q-16.5 20-33 0v-6z" fill="#fffdf8"/>
+        <path d="M335.6 100h27.2L389 145v6q-16.5 20-33 0v-6z" fill="#2769ba"/>
+        <path d="M92 145h297M108 297l11-52h36l9 52m-54-10h47" fill="#edcea0"/>
+        <path d="M127 259h20m-22 8h17m-19 8h23"/>
+        <path d="M397 267q-53-17-32-32 14-5 29 18-29-61 0-54 16 4 7 46 25-48 37-30 12 20-35 49" fill="#76a98d"/>
+        <path d="M375 263h48l-6 33h-36z" fill="#df9874"/>
+        <path d="M162 67C113 65 104 12 175 10s74 48 27 55l-23 13 2-12z" fill="#fffdf8"/>
+        <path d="M165 38h.1m15 0h.1m15 0h.1" stroke="#015ad2" stroke-width="7"/>
+        <path d="M284 53q-11-10-20-6m20 6q5-13 18-14m85 69 14-12m-9 24 20-4" stroke="#015ad2"/>
+      </svg>
+    </div>
+
+    <section id="flow">
+      <div class="sec-tag">STEP</div>
+      <h2>相談の流れ</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>かんたん質問をタップ</h3>
+          <p>業種・人数・気になっていることを選ぶだけ。迷ったら、選ばずにメッセージから始めても大丈夫です。</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>メッセージで 2〜3 往復</h3>
+          <p>LINE のような画面で、ワンタップ候補やマイク音声でも話せます。売り込みや難しい専門用語は出しません。</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>A4 1 枚をメールでお届け</h3>
+          <p>まとめを読んで、必要ならメールで受け取れます。印刷やPDF保存もできます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div><div class="sec-tag">相談まとめの見本</div>
+      <h2>そのまま窓口で、<br>見せられる一枚。</h2><p>たとえば、平日の夜に空席が多い食堂のお話。お店で試せることと、商工会で聞きたいことを分けておけば、次の相談もスムーズです。</p></div>
+      <div class="sample">
+        <div class="sample-top"></div>
+        <div class="sample-body">
+          <div class="sample-head">
+            <small>たいど ｜ おしごと相談まとめ（見本）</small>
+            <strong>平日の夜に、もう少し予約を増やすには</strong>
+          </div>
+          <div class="sample-grid">
+            <div class="sbox">
+              <b>現状と目指したい姿</b>
+              ランチは順調だが平日夜が空席。3か月後に週5組の常連・予約をつくりたい。スマホ中心・低予算で進めたい。
+            </div>
+            <div class="sbox">
+              <b>今週、試してみること</b>
+              夜の定食を一品撮影。火曜と木曜の昼に、写真と空席数、予約方法をSNSに載せてみる。
+            </div>
+            <div class="sbox">
+              <b>検討できそうな支援・補助金候補</b>
+              小規模事業者持続化補助金。夜のメニューを紹介するチラシの制作費が対象になるか確認する。
+            </div>
+            <div class="sbox">
+              <b>商工会・担当者へ引き継ぐ確認項目</b>
+              印刷を発注する前に必要な手続きは？　近くで写真の撮り方を学べる講座はある？
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safe">
+      <div><div class="sec-tag">安心のために</div>
+      <h2>たいどの三つの約束</h2></div>
+      <ul class="promises">
+        <li>
+          <strong>1. 外部のクラウド AI には一切送信しません</strong>
+          <span>やり取りの整理は、たいどの専用マシンの中だけで完結します。AI の学習データに使われる心配はありません。</span>
+        </li>
+        <li>
+          <strong>2. 補助金の「必ず通る」や申請代行はしません</strong>
+          <span>AI は頭の中の整理と公式制度カタログの照合まで。制度の可否や手続きは、必ず商工会の経営指導員や専門家と確認する設計です。</span>
+        </li>
+        <li>
+          <strong>3. 連絡先はご希望に沿って使います</strong>
+          <span>メールアドレスは、整理した 1 枚をお届けするためだけに使います。ご希望のチェックを入れた場合のみ、たいど（西村）からフォロー連絡を差し上げます。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="who">
+        <div>
+          <div class="sec-tag">この窓口をつくった人</div>
+          <h2>西村 直樹 <small>／ たいど</small></h2>
+          <p>山梨県韮崎市で、お店のホームページやチラシ、予約の仕組みをつくっています。何をつくるか決まる前の「ちょっと聞いてほしい」というところから、お話を伺います。</p>
+          <a class="btn-sub" href="https://taido-design.jp/yoyaku/soudan/">西村に直接相談する（60分無料）↗</a>
+        </div>
+        <a class="btn-main" id="startLink2" href="/intake">無料で相談をはじめる　→</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© たいど（山梨県韮崎市）</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="https://taido-design.jp/">たいど トップ</a>
+      <a href="https://taido-design.jp/yoyaku/soudan/">60分無料相談の予約</a>
+      <a href="https://line.me/R/ti/p/@914vzoom" target="_blank" rel="noopener noreferrer">公式 LINE</a>
+      <a href="https://taido-design.jp/privacy.html">個人情報の扱い</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+// 同じサーバー上（/intake-lp または公開サーバー /）か、静的 LP（data-app-url 指定）かを自動判定
+;(async () => {
+  const configured = (document.body.dataset.appUrl || '').replace(/\/+$/, '')
+  const isDeskLp = location.pathname.startsWith('/intake-lp')
+  const chatUrl = configured
+    ? `${configured}/chat`
+    : (isDeskLp ? '/intake' : '/chat')
+  const healthUrl = configured
+    ? `${configured}/api/intake/health`
+    : (isDeskLp ? '/api/local/intake/health' : '/api/intake/health')
+
+  for (const id of ['startLink', 'startLink2']) {
+    const a = document.getElementById(id)
+    if (a) a.href = chatUrl
+  }
+
+  try {
+    const r = await fetch(healthUrl, { signal: AbortSignal.timeout(3500) })
+    const j = await r.json()
+    if (j?.ok && j?.llmOk) {
+      document.getElementById('liveBadge').textContent = 'いま相談できます（3〜5分・無料・外部送信ゼロ）'
+    } else {
+      throw new Error('offline')
+    }
+  } catch {
+    const b = document.getElementById('liveBadge')
+    b.classList.add('offline')
+    b.textContent = 'ただいま専用マシンはお休み中です（60分無料相談の予約はいつでも受付中）'
+    if (configured) {
+      document.getElementById('startLink').href = 'https://taido-design.jp/yoyaku/soudan/'
+      document.getElementById('startLink').textContent = '60分の無料相談を予約する →'
+    }
+  }
+})()
+</script>
+</body></html>
