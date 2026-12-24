@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="自然光が入るプライベート診断スペース">
+  <defs>
+    <linearGradient id="bgSalon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3ECE2"/>
+      <stop offset="100%" stop-color="#E4D8C7"/>
+    </linearGradient>
+    <linearGradient id="lightBeam" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bgSalon)"/>
+  <polygon points="110,0 560,0 820,540 240,540" fill="url(#lightBeam)"/>
+  <rect x="70" y="64" width="210" height="310" rx="12" fill="#FFFDF9" stroke="#D5C8B5" stroke-width="4"/>
+  <line x1="175" y1="64" x2="175" y2="374" stroke="#D5C8B5" stroke-width="3"/>
+  <line x1="70" y1="220" x2="280" y2="220" stroke="#D5C8B5" stroke-width="3"/>
+  <rect x="330" y="348" width="540" height="22" rx="11" fill="#C4AE94"/>
+  <rect x="370" y="370" width="20" height="66" rx="6" fill="#9E856B"/>
+  <rect x="810" y="370" width="20" height="66" rx="6" fill="#9E856B"/>
+  <g transform="translate(390, 185)">
+    <rect x="0" y="36" width="66" height="126" rx="10" fill="#2C4A3E"/>
+    <rect x="54" y="20" width="66" height="142" rx="10" fill="#B85D3B"/>
+    <rect x="108" y="32" width="66" height="130" rx="10" fill="#D9A86C"/>
+    <rect x="162" y="44" width="66" height="118" rx="10" fill="#8C9E8C"/>
+    <rect x="216" y="28" width="66" height="134" rx="10" fill="#C78C7A"/>
+  </g>
+  <ellipse cx="762" cy="316" rx="58" ry="26" fill="#FFFFFF" stroke="#D5C8B5" stroke-width="3"/>
+  <ellipse cx="762" cy="240" rx="52" ry="72" fill="#FFFDF9" stroke="#2C4A3E" stroke-width="5"/>
+  <ellipse cx="762" cy="240" rx="40" ry="58" fill="#EEF3F0"/>
+  <text x="86" y="468" font-family="sans-serif" font-size="22" font-weight="600" fill="#2C4A3E">HIDAMARI COLOR SALON — DEMO</text>
+  <text x="86" y="498" font-family="sans-serif" font-size="16" fill="#5B6760">自然光・完全個別枠・事前確認つき予約イメージ</text>
+</svg>

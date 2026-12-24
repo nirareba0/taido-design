@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ひだまり診断サロン ロゴ">
+  <rect width="64" height="64" rx="16" fill="#2C4A3E"/>
+  <circle cx="32" cy="28" r="13" fill="#FAF7F2" opacity="0.16"/>
+  <circle cx="27" cy="30" r="10" fill="#E8C7A8"/>
+  <circle cx="37" cy="30" r="10" fill="#B85D3B" opacity="0.88"/>
+  <path d="M18 47c4-4 10-6 14-6s10 2 14 6" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
