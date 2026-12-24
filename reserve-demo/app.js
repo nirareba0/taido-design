@@ -84,6 +84,7 @@
     ownerCalPresetSplitBtn: document.getElementById('owner-cal-preset-split-btn'),
     ownerCalPresetClosedBtn: document.getElementById('owner-cal-preset-closed-btn'),
     ownerCalPresetClearBtn: document.getElementById('owner-cal-preset-clear-btn'),
+    ownerLineScheduleSection: document.getElementById('owner-line-schedule-section'),
     lineScheduleInput: document.getElementById('line-schedule-input'),
     sendLineScheduleBtn: document.getElementById('send-line-schedule-btn'),
     checkLineScheduleBtn: document.getElementById('check-line-schedule-btn'),
@@ -1039,6 +1040,7 @@
     el.ownerActionMessage.hidden = true;
     el.demoPasscodeHint.hidden = !isDemoMode;
     el.ownerShiftSection.hidden = !isDemoMode;
+    if (el.ownerLineScheduleSection) el.ownerLineScheduleSection.hidden = !isDemoMode;
     syncOwnerModalView();
   }
 

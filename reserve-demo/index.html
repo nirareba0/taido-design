@@ -280,13 +280,13 @@
         </section>
 
         <section class="owner-section" id="owner-line-schedule-section">
-          <h3>LINE トークからの開店予定・予約管理（通数 0 消費）</h3>
+          <h3>LINE トーク用コマンド（デモ体験｜本番は公式 LINE から直接送信）</h3>
           <p class="field-help">
-            事業者本人の LINE から送れる書式です（複数行・昼休み抜き2部制・年省略・全角対応）。例: <code>開店 12/28 10:00-12:00,14:00-17:00</code> ／ <code>休み 12/29</code> ／ <code>今日の予約</code> ／ <code>キャンセル 受付番号</code>
+            本番では Web 管理画面ではなく、ふだんの LINE アプリから公式アカウントへ直接メッセージを送るだけで空き枠へ反映されます（Reply API・無料通数 0 消費）。ここでは送信時の挙動を画面内で試せます。例: <code>開店 12/28 10:00-12:00,14:00-17:00</code> ／ <code>休み 12/29</code>
           </p>
           <textarea id="line-schedule-input" rows="4" aria-label="LINE開店予定コマンド"></textarea>
           <div class="owner-booking-actions">
-            <button type="button" class="btn btn-primary" id="send-line-schedule-btn">LINE から送信して空き枠へ反映</button>
+            <button type="button" class="btn btn-primary" id="send-line-schedule-btn">このコマンドをデモ実行して反映</button>
             <button type="button" class="btn btn-outline" id="check-line-schedule-btn">登録済み予定を確認</button>
           </div>
           <pre id="line-schedule-reply" class="line-reply-preview" hidden></pre>
